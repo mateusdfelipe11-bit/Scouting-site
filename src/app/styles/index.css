@@ -1,0 +1,307 @@
+@import 'tailwindcss';
+
+/*
+ * Identidade Steel Bulls: tokens de design.
+ * Os componentes usam só os nomes semânticos (bg-surface, text-muted, bg-brand…),
+ * nunca cores soltas. O tema troca os valores; o nível de animação troca as
+ * variáveis --sb-*. Ambos são definidos por atributos em <html> (ver shared/lib/appearance.ts).
+ */
+@theme inline {
+  --color-bg: var(--sb-bg);
+  --color-surface: var(--sb-surface);
+  --color-surface-2: var(--sb-surface-2);
+  --color-line: var(--sb-line);
+  --color-line-strong: var(--sb-line-strong);
+  --color-fg: var(--sb-fg);
+  --color-soft: var(--sb-soft);
+  --color-muted: var(--sb-muted);
+  --color-brand: var(--sb-brand);
+  --color-brand-deep: var(--sb-brand-deep);
+  --color-on-brand: #ffffff;
+  --color-gold: var(--sb-gold);
+  --color-warn: var(--sb-warn);
+  --color-ok: var(--sb-ok);
+  --color-danger: var(--sb-danger);
+  --color-demo: var(--sb-demo);
+}
+
+/* Escuro (padrão): grafite quase preto, vermelho de identidade, dourado em detalhes. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --sb-bg: #0e0f12;
+  --sb-surface: #17181d;
+  --sb-surface-2: #22242b;
+  --sb-line: #2a2c33;
+  --sb-line-strong: #565a66; /* prata */
+  --sb-fg: #f4f5f7;
+  --sb-soft: #d3d6de;
+  --sb-muted: #a3a7b3;
+  --sb-brand: #c4161f;
+  --sb-brand-deep: #7a0f14;
+  --sb-gold: #d9a520;
+  --sb-warn: #e8bb55;
+  --sb-ok: #43d08f;
+  --sb-danger: #ff7b7b;
+  --sb-demo: #f0abfc;
+  --sb-grid: rgb(255 255 255 / 0.025);
+  --sb-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 6px 18px rgb(0 0 0 / 0.35);
+}
+
+/* Claro: fundo cinza muito claro, superfícies brancas, mesma identidade. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --sb-bg: #f2f3f5;
+  --sb-surface: #ffffff;
+  --sb-surface-2: #e8eaee;
+  --sb-line: #d8dbe1;
+  --sb-line-strong: #9da2ae; /* prata */
+  --sb-fg: #16171b;
+  --sb-soft: #34363f;
+  --sb-muted: #565b68;
+  --sb-brand: #b1121a;
+  --sb-brand-deep: #7a0f14;
+  --sb-gold: #b8860b;
+  --sb-warn: #85560a;
+  --sb-ok: #137a3a;
+  --sb-danger: #b42318;
+  --sb-demo: #a21caf;
+  --sb-grid: rgb(0 0 0 / 0.035);
+  --sb-shadow: 0 1px 2px rgb(16 18 27 / 0.06), 0 4px 14px rgb(16 18 27 / 0.07);
+}
+
+/* Níveis de animação. Padrão: equilibrado. */
+:root,
+:root[data-motion='balanced'] {
+  --sb-dur: 260ms;
+  --sb-fast: 120ms;
+  --sb-dist: 10px;
+  --sb-stagger: 40ms;
+  --sb-press: 0.97;
+  --sb-hero-dur: 1.2s;
+  --sb-hero-zoom: 1.03;
+  --sb-spin: 0.9s;
+}
+:root[data-motion='cinematic'] {
+  --sb-dur: 480ms;
+  --sb-fast: 160ms;
+  --sb-dist: 22px;
+  --sb-stagger: 80ms;
+  --sb-press: 0.95;
+  --sb-hero-dur: 6s;
+  --sb-hero-zoom: 1.1;
+  --sb-spin: 0.9s;
+}
+:root[data-motion='subtle'] {
+  --sb-dur: 140ms;
+  --sb-fast: 80ms;
+  --sb-dist: 4px;
+  --sb-stagger: 0ms;
+  --sb-press: 0.985;
+  --sb-hero-dur: 0.5s;
+  --sb-hero-zoom: 1;
+  --sb-spin: 1.2s;
+}
+:root[data-motion='reduced'] {
+  --sb-dur: 0ms;
+  --sb-fast: 0ms;
+  --sb-dist: 0px;
+  --sb-stagger: 0ms;
+  --sb-press: 1;
+  --sb-hero-dur: 0ms;
+  --sb-hero-zoom: 1;
+  --sb-spin: 0s;
+}
+/* O dispositivo pediu menos movimento: vale mesmo se a pessoa escolheu outro nível. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion],
+  :root {
+    --sb-dur: 0ms;
+    --sb-fast: 0ms;
+    --sb-dist: 0px;
+    --sb-stagger: 0ms;
+    --sb-press: 1;
+    --sb-hero-dur: 0ms;
+    --sb-hero-zoom: 1;
+    --sb-spin: 0s;
+  }
+}
+
+body {
+  @apply min-h-screen bg-bg text-fg antialiased;
+  background-image:
+    linear-gradient(var(--sb-grid) 1px, transparent 1px), linear-gradient(90deg, var(--sb-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.sb-display {
+  font-family: Bahnschrift, 'DIN Alternate', 'Arial Narrow', 'Roboto Condensed', ui-sans-serif, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.sb-card {
+  box-shadow: var(--sb-shadow);
+}
+
+@keyframes sb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--sb-dist));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sb-zoom {
+  from {
+    transform: scale(var(--sb-hero-zoom));
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes sb-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes sb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Entrada de página e de cards (só ao montar; nunca em loop). */
+.sb-page,
+.sb-card,
+.sb-in {
+  animation: sb-rise var(--sb-dur) ease-out both;
+  animation-delay: calc(var(--n, 0) * var(--sb-stagger));
+}
+.sb-card:nth-child(2) { --n: 1; }
+.sb-card:nth-child(3) { --n: 2; }
+.sb-card:nth-child(4) { --n: 3; }
+.sb-card:nth-child(5) { --n: 4; }
+.sb-card:nth-child(n + 6) { --n: 5; }
+
+/* Barras de gráfico: crescem uma vez, da esquerda para a direita. */
+.sb-bar {
+  transform-origin: left center;
+  animation: sb-grow calc(var(--sb-dur) * 2) ease-out both;
+  animation-delay: calc(var(--sb-dur) * 0.5);
+}
+
+@keyframes sb-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+.sb-bar-y {
+  transform-origin: bottom center;
+  animation: sb-grow-y calc(var(--sb-dur) * 2) ease-out both;
+  animation-delay: calc(var(--sb-dur) * 0.5);
+}
+
+/* Mensagens de sucesso e erro. */
+[role='status'],
+[role='alert'],
+[role='alertdialog'] {
+  animation: sb-rise var(--sb-dur) ease-out both;
+}
+
+/* Feedback de botões e links-botão. */
+button,
+a.sb-press,
+label.sb-press {
+  transition:
+    transform var(--sb-fast) ease-out,
+    background-color var(--sb-fast) ease-out,
+    border-color var(--sb-fast) ease-out;
+}
+button:not(:disabled):active,
+a.sb-press:active,
+label.sb-press:active {
+  transform: scale(var(--sb-press));
+}
+a.sb-lift {
+  transition:
+    border-color var(--sb-fast) ease-out,
+    transform var(--sb-dur) ease-out;
+}
+@media (hover: hover) {
+  a.sb-lift:hover {
+    transform: translateY(calc(var(--sb-dist) * -0.2));
+  }
+}
+
+.sb-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  border: 2px solid var(--sb-line-strong);
+  border-top-color: var(--sb-brand);
+  animation: sb-spin var(--sb-spin) linear infinite;
+}
+:root[data-motion='reduced'] .sb-spinner,
+:root[data-motion='reduced'] [data-nomotion] {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-spinner {
+    animation: none;
+  }
+}
+
+/* Hero (somente na tela inicial). */
+.sb-hero-photo {
+  animation:
+    sb-fade calc(var(--sb-hero-dur) * 0.1 + var(--sb-dur)) ease-out both,
+    sb-zoom var(--sb-hero-dur) ease-out both;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-hero-photo {
+    animation: none;
+    will-change: auto;
+  }
+}
+.sb-hero-glow {
+  animation: sb-glow 3.6s ease-in-out infinite alternate;
+}
+@keyframes sb-glow {
+  from { filter: drop-shadow(0 0 6px rgb(196 22 31 / 0.35)); }
+  to { filter: drop-shadow(0 0 22px rgb(217 165 32 / 0.5)); }
+}
+/* Brilho contínuo só no nível cinematográfico. */
+:root:not([data-motion='cinematic']) .sb-hero-glow {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sb-hero-glow {
+    animation: none;
+  }
+}
+
+/* A tela do scout durante a partida nunca anima nada além do toque. */
+[data-live],
+[data-live] * {
+  animation: none !important;
+}
