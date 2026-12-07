@@ -107,12 +107,25 @@ export interface ActionDefinition {
   phase?: Phase;
 }
 
+/**
+ * Posição inicial possível no campo. `x` e `y` são porcentagens (0 a 100) sobre um
+ * retângulo simplificado do campo; a fundação não conhece o layout de nenhuma temporada.
+ */
+export interface StartPosition {
+  key: string;
+  label: string;
+  x: number;
+  y: number;
+}
+
 /** Configuração imutável: para alterar, publique uma `version` maior. */
 export interface SeasonConfig extends BaseEntity {
   /** Deve ser igual a `Event.season`. */
   season: string;
   version: number;
   actions: ActionDefinition[];
+  /** Opcional: sem ela, o app não mostra o campo nem pergunta a posição inicial. */
+  startPositions?: StartPosition[];
 }
 
 /** Um toque de pontuação. Nunca é apagado: desfazer preenche `undoneAt`. */

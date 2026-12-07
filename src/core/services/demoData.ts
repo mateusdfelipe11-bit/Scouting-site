@@ -79,6 +79,24 @@ export function buildDemoBackup(): BackupFile {
             { key: 'demo-falha', label: 'DEMO Falha', points: 0 },
           ],
         },
+        {
+          // Versão 2 + posições iniciais fictícias, só para demonstrar o campo simplificado.
+          ...stamp,
+          id: id(5, 3),
+          season: 'DEMONSTRAÇÃO',
+          version: 3,
+          actions: [
+            { key: 'demo-a', label: 'DEMO Ação A', points: 1, phase: 'auto' as const },
+            { key: 'demo-b', label: 'DEMO Ação B', points: 3, phase: 'teleop' as const },
+            { key: 'demo-c', label: 'DEMO Ação C', points: 5, phase: 'endgame' as const },
+            { key: 'demo-falha', label: 'DEMO Falha', points: 0 },
+          ],
+          startPositions: [
+            { key: 'demo-esq', label: 'DEMO Esq.', x: 18, y: 50 },
+            { key: 'demo-centro', label: 'DEMO Centro', x: 50, y: 50 },
+            { key: 'demo-dir', label: 'DEMO Dir.', x: 82, y: 50 },
+          ],
+        },
       ],
       matches,
       matchResults: [],

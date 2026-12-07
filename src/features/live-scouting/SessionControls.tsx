@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ErrorText } from '@/shared/ui/Notice.tsx';
 import { PRIMARY, SECONDARY } from '@/shared/ui/styles.ts';
 
-export type SessionAction = 'end' | 'restart';
+export type SessionAction = 'restart';
 
 const NEW_AFTER_END = {
   button: 'Nova sessão (começa em zero)',
@@ -11,7 +11,6 @@ const NEW_AFTER_END = {
 };
 
 const COPY: Record<SessionAction, { button: string; question: string }> = {
-  end: { button: 'Encerrar sessão', question: 'Encerrar? A pontuação fica final e não aceita novas ações.' },
   restart: {
     button: 'Reiniciar pontuação',
     question: 'Encerrar esta sessão e abrir outra com zero ponto? O histórico é mantido.',
@@ -36,7 +35,7 @@ export function SessionControls({ ended, busy, onConfirm }: Props) {
     );
   };
 
-  const actions: readonly SessionAction[] = ended ? ['restart'] : ['end', 'restart'];
+  const actions: readonly SessionAction[] = ['restart'];
   const copy = (action: SessionAction) => (ended ? NEW_AFTER_END : COPY[action]);
 
   return (
@@ -56,7 +55,7 @@ export function SessionControls({ ended, busy, onConfirm }: Props) {
       ) : (
         <div className="flex flex-wrap gap-2">
           {actions.map((action) => (
-            <button key={action} type="button" className={`${SECONDARY} text-sm`} onClick={() => setAsking(action)}>
+            <button key={action} type="button" className={`${SECONDARY} min-h-11 text-sm`} onClick={() => setAsking(action)}>
               {copy(action).button}
             </button>
           ))}

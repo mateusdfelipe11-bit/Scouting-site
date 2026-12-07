@@ -60,6 +60,21 @@ const actionList: Check = (v) =>
   ) &&
   new Set(v.map((a) => (a as Record<string, unknown>)['key'])).size === v.length;
 
+const percent: Check = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 100;
+const startPositionList: Check = (v) =>
+  Array.isArray(v) &&
+  v.length > 0 &&
+  v.every(
+    (p) =>
+      isObject(p) &&
+      Object.keys(p).every((k) => ['key', 'label', 'x', 'y'].includes(k)) &&
+      text(p['key']) &&
+      text(p['label']) &&
+      percent(p['x']) &&
+      percent(p['y']),
+  ) &&
+  new Set(v.map((p) => (p as Record<string, unknown>)['key'])).size === v.length;
+
 const score: Check = (v) => Number.isInteger(v) && (v as number) >= 0;
 const rating: Check = (v) => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 5;
 
@@ -136,7 +151,7 @@ const SCHEMAS: Record<CollectionName, Record<string, Field>> = {
     scheduledAt: opt(iso),
   },
   scouts: { ...base, name: req(text), role: req(oneOf(SCOUT_ROLES)), active: req(bool) },
-  seasonConfigs: { ...base, season: req(text), version: req(positiveInt), actions: req(actionList) },
+  seasonConfigs: { ...base, season: req(text), version: req(positiveInt), actions: req(actionList), startPositions: opt(startPositionList) },
   matchActions: {
     ...base,
     reportId: req(uuid),

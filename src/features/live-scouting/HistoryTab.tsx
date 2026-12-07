@@ -1,3 +1,4 @@
+import { OCCURRENCE_LABEL, STRATEGY_LABEL, parseLiveData } from '@/core/services/liveData.ts';
 import { useQuery } from '@tanstack/react-query';
 import type { ReportHistory } from '@/core/services/liveScouting.ts';
 import { navigate } from '@/shared/lib/navigate.ts';
@@ -34,6 +35,8 @@ export function HistoryTab({ eventId: requested }: { eventId: string | undefined
 
 function ReportEntry({ entry }: { entry: ReportHistory }) {
   const { report, actions } = entry;
+  const live = parseLiveData(report.data);
+  const occurrences = live.occurrences.filter((o) => !o.removedAt);
   const dateTime = (iso: string) => new Date(iso).toLocaleString('pt-BR');
   return (
     <details className="rounded-lg border border-line p-3">
@@ -56,6 +59,25 @@ function ReportEntry({ entry }: { entry: ReportHistory }) {
       <p className="mt-2 text-sm whitespace-pre-wrap">
         <strong>Observações:</strong> {report.notes || '—'}
       </p>
+      <p className="mt-1 text-sm">
+        <strong>Estratégia:</strong> {STRATEGY_LABEL[live.strategy]}
+        {live.strategyHistory.length > 1 && ` (${live.strategyHistory.map((c) => STRATEGY_LABEL[c.value]).join(' → ')})`}
+        {live.startPosition && (
+          <>
+            {' '}
+            · <strong>Posição inicial:</strong> {live.startPosition}
+          </>
+        )}
+        {live.autoNoScore && ' · não pontuou no autônomo'}
+      </p>
+      {occurrences.length > 0 && (
+        <p className="text-sm">
+          <strong>Ocorrências:</strong>{' '}
+          {occurrences
+            .map((o) => `${OCCURRENCE_LABEL[o.kind]} ${clockTime(o.at)}${o.kind === 'failure' && o.recovered !== undefined ? (o.recovered ? ' (voltou)' : ' (não voltou)') : ''}`)
+            .join('; ')}
+        </p>
+      )}
       <ol className="mt-2 text-sm">
         {actions.map((action) => (
           <li key={action.id} className="flex flex-wrap gap-x-3 border-t border-line py-1">

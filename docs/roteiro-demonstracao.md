@@ -15,7 +15,7 @@ Se o app já estava instalado, toque em "Nova versão disponível — atualizar"
 | Reabrir | Fechar o navegador inteiro e abrir de novo | Atribuições continuam |
 | Scout | Aba Scout, DEMO Scout 1, tocar ações, Desfazer, F5 | Mesma sessão e pontuação |
 | Reiniciar | Reiniciar pontuação → Confirmar | Sessão 2 com 0 pt |
-| Encerrar | Encerrar sessão → Confirmar, F5 | Continua encerrada, sem botões de ação |
+| Encerrar | Finalizar partida → Confirmar e finalizar, depois reabrir a sessão e F5 | Volta à seleção; sessão encerrada fica só leitura com resumo |
 | Histórico | Aba Histórico, abrir as sessões | Pontuação final, horários, desfeitos riscados |
 | Event Center | Calendário → abrir partida → digitar placar → F5 | Resultado salvo, marcado como digitado |
 | Team Intelligence | Equipe DEMO → abas | Médias observadas (após encerrar sessão) separadas do placar da aliança |
@@ -56,3 +56,14 @@ Se o app já estava instalado, toque em "Nova versão disponível — atualizar"
 - Se um scout for trocado com a sessão aberta, ela fica "em andamento" e fora das médias.
 - Textos não salvos de pit e briefing não sobrevivem a recarregar a página (o app pede confirmação).
 - Eventos e membros não têm cadastro pela tela; Department não grava dados próprios.
+
+
+## Live Match Scouting (evolução)
+
+| Passo | O que conferir |
+|---|---|
+| Abrir a atribuição | Fases (Autônomo, Teleoperado, Final) em abas com subtotal; autônomo mostra "pontuou" derivado dos toques e a posição inicial (versão 3 da temporada DEMONSTRAÇÃO tem posições fictícias) |
+| Estratégia | Não identificada no início; um toque muda; o histórico das mudanças fica guardado |
+| Ocorrências | Um toque registra; "Falha do robô" pergunta "Voltou a funcionar?"; ✕ marca como engano sem apagar |
+| F5 | Pontos, estratégia, posição, ocorrências e comentário continuam |
+| Finalizar partida | Resumo, avisos sem bloquear, Corrigir, Confirmar e finalizar volta à seleção da próxima partida |

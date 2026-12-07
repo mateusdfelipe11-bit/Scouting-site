@@ -4,6 +4,7 @@
  * pois o id é gerado no toque).
  */
 import type { MatchAction, UUID } from '../../core/domain/types.ts';
+import { applyLiveChange, parseLiveData, type LiveChange, type LiveData } from '../../core/services/liveData.ts';
 import { scoreOf, type RecordActionInput, type ScoutingSession } from '../../core/services/liveScouting.ts';
 import type { LiveScoutingServices } from '../../core/services/Services.ts';
 import { uuidv4 } from '../../shared/lib/ids.ts';
@@ -11,22 +12,25 @@ import { uuidv4 } from '../../shared/lib/ids.ts';
 type Operation =
   | { type: 'record'; input: RecordActionInput; preview: MatchAction }
   | { type: 'undo'; actionId: UUID; undoneAt: string }
+  | { type: 'live'; change: LiveChange }
   | { type: 'notes'; notes: string };
 
 export interface SessionState {
   actions: MatchAction[];
   notes: string;
+  live: LiveData;
   total: number;
   /** Gravações ainda não confirmadas no banco. */
   unsaved: number;
   error: string | undefined;
 }
 
-type Writer = Pick<LiveScoutingServices, 'recordAction' | 'undoAction' | 'saveNotes'>;
+type Writer = Pick<LiveScoutingServices, 'recordAction' | 'undoAction' | 'saveNotes' | 'updateLiveData'>;
 
 export function createSessionController(session: ScoutingSession, writer: Writer) {
   let confirmed = session.actions;
   let notes = session.report.notes ?? '';
+  let confirmedLive = parseLiveData(session.report.data);
   const queue: Operation[] = [];
   let running: Promise<void> | undefined;
   let error: string | undefined;
@@ -35,7 +39,9 @@ export function createSessionController(session: ScoutingSession, writer: Writer
 
   function compute(): SessionState {
     let actions = confirmed;
+    let live = confirmedLive;
     for (const op of queue) {
+      if (op.type === 'live') live = applyLiveChange(live, op.change);
       if (op.type === 'record') {
         if (!actions.some((a) => a.id === op.preview.id)) actions = [...actions, op.preview];
       } else if (op.type === 'undo') {
@@ -45,6 +51,7 @@ export function createSessionController(session: ScoutingSession, writer: Writer
     return {
       actions,
       notes,
+      live,
       total: scoreOf(actions),
       unsaved: queue.length,
       error,
@@ -68,6 +75,7 @@ export function createSessionController(session: ScoutingSession, writer: Writer
       try {
         if (op.type === 'record') replace(await writer.recordAction(op.input));
         else if (op.type === 'undo') replace(await writer.undoAction(op.actionId, op.undoneAt));
+        else if (op.type === 'live') confirmedLive = await writer.updateLiveData(session.report.id, op.change);
         else await writer.saveNotes(session.report.id, op.notes);
       } catch (cause) {
         error = cause instanceof Error ? cause.message : String(cause);
@@ -133,6 +141,11 @@ export function createSessionController(session: ScoutingSession, writer: Writer
       if (session.report.endedAt) return;
       const last = [...state.actions].reverse().find((a) => !a.undoneAt);
       if (last) enqueue({ type: 'undo', actionId: last.id, undoneAt: new Date().toISOString() });
+    },
+    /** Estratégia, ocorrências, autônomo e posição inicial; entram na mesma fila ordenada dos toques. */
+    changeLive(change: LiveChange) {
+      if (session.report.endedAt) return;
+      enqueue({ type: 'live', change });
     },
     setNotes(value: string) {
       notes = value;

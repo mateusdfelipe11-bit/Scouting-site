@@ -21,6 +21,12 @@ Documentação: [Live Match Scouting](docs/live-match-scouting.md) · [Roteiro d
 - Tokens em `src/app/styles/index.css`; o tema e o nível de animação são aplicados por `data-theme` e `data-motion` no `<html>`. `prefers-reduced-motion` força o nível reduzido e a tela de registro de partida não anima.
 - As preferências ficam na tabela `meta` do Dexie (`preferences:device`), por dispositivo, fora dos backups. Não há conta nem sincronização; a chave foi pensada para um futuro `user:<id>`.
 
+## Live Match Scouting
+- Fases da temporada em abas (Autônomo, Teleoperado, Final), estratégia observada com histórico, ocorrências rápidas (falha com "voltou a funcionar?"), posição inicial no campo simplificado e comentário opcional. Fluxo de finalização com resumo e avisos que não bloqueiam.
+- Estratégia, ocorrências, autônomo e posição ficam em `report.data.live` (sem mudar o esquema do banco). Relatórios antigos continuam legíveis.
+- O campo só aparece se a configuração da temporada trouxer `startPositions` (porcentagens x/y); o app não inventa o layout de nenhuma temporada.
+- Pontuação individual do scout nunca é apresentada como placar da aliança.
+
 ## Camadas
 `app` (composição, rotas, PWA) → `features` → `core` (domínio, repositórios, Dexie, serviços) → `shared`.
 `shared/lib/services.ts` referencia o contrato de `core` apenas com `import type`.

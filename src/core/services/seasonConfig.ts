@@ -29,16 +29,24 @@ export async function importSeasonConfig(store: DataStore, json: string): Promis
   if (file?.format !== SEASON_CONFIG_FORMAT) {
     throw new ValidationError('Configuração inválida', [`o campo "format" deve ser "${SEASON_CONFIG_FORMAT}"`]);
   }
-  const input = { season: file.season!, version: file.version!, actions: file.actions! };
+  const input = {
+    season: file.season!,
+    version: file.version!,
+    actions: file.actions!,
+    ...(file.startPositions !== undefined && { startPositions: file.startPositions }),
+  };
 
   return store.transaction('readwrite', async () => {
     const repository = store.repositories.seasonConfigs;
     const existing = (await repository.list()).find((c) => c.season === input.season && c.version === input.version);
     if (!existing) return repository.create(input);
 
-    const comparable = (c: Pick<SeasonConfig, 'actions'>) =>
-      JSON.stringify(c.actions.map((a) => [a.key, a.label, a.points, a.group ?? null, a.phase ?? null]));
-    if (Array.isArray(input.actions) && comparable(existing) === comparable(input)) return existing;
+    const comparable = (c: Pick<SeasonConfig, 'actions' | 'startPositions'>) =>
+      JSON.stringify([
+        c.actions.map((a) => [a.key, a.label, a.points, a.group ?? null, a.phase ?? null]),
+        (c.startPositions ?? []).map((p) => [p.key, p.label, p.x, p.y]),
+      ]);
+    if (Array.isArray(input.actions) && (input.startPositions === undefined || Array.isArray(input.startPositions)) && comparable(existing) === comparable(input)) return existing;
     throw new ValidationError('Configuração em conflito', [
       `a versão ${input.version} de "${input.season}" já existe com outras ações; aumente "version"`,
     ]);

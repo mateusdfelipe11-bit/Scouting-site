@@ -15,6 +15,7 @@ import type {
   Team,
   UUID,
 } from '../domain/types.ts';
+import type { LiveChange, LiveData } from './liveData.ts';
 import type { EventDashboard } from './dashboard.ts';
 import type { PitPhoto } from '../repositories/Repository.ts';
 import type { SyncStatus } from '../sync/SyncGateway.ts';
@@ -48,6 +49,7 @@ export interface LiveScoutingServices {
   recordAction(input: RecordActionInput): Promise<MatchAction>;
   undoAction(actionId: UUID, undoneAt: string): Promise<MatchAction>;
   saveNotes(reportId: UUID, notes: string): Promise<void>;
+  updateLiveData(reportId: UUID, change: LiveChange): Promise<LiveData>;
   endSession(reportId: UUID): Promise<MatchScoutReport>;
   startNewSession(reportId: UUID): Promise<MatchScoutReport>;
   listHistory(eventId: UUID): Promise<ReportHistory[]>;

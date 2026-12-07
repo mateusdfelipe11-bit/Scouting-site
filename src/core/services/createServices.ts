@@ -12,6 +12,7 @@ import {
   writeAssignmentDraft,
 } from './assignments.ts';
 import type { FetchLike } from '../external/statbotics.ts';
+import { updateLiveData } from './liveData.ts';
 import { getEventDashboard } from './dashboard.ts';
 import { refreshSnapshot } from './epa.ts';
 import * as intel from './intelligence.ts';
@@ -114,6 +115,7 @@ export function createServices(store: AppStore, fetcher: FetchLike = browserFetc
       recordAction: (input) => live.recordAction(store, input),
       undoAction: (actionId, undoneAt) => live.undoAction(store, actionId, undoneAt),
       saveNotes: (reportId, notes) => live.saveNotes(store, reportId, notes),
+      updateLiveData: (reportId, change) => updateLiveData(store, reportId, change),
       listHistory: (eventId) => live.listHistory(store, eventId),
       syncStatus: () => notConfiguredSync.status(),
     },

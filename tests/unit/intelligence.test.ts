@@ -160,7 +160,7 @@ describe('confiabilidade, plano e coordenação', () => {
     const services = createServices(createMemoryStore());
     await services.loadDemoData();
     await services.loadDemoData();
-    expect((await services.getCounts()).seasonConfigs).toBe(2);
+    expect((await services.getCounts()).seasonConfigs).toBe(3);
     expect((await services.getCounts()).matchResults).toBe(0);
   });
 });
